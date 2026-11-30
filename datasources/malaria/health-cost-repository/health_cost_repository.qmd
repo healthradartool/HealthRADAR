@@ -18,13 +18,13 @@ categories:
 
 ## Overview
 
-### About the data
+<h2>About the data</h2>
 
 The **Health Cost Repository (HCR)** is an interactive, systematic evidence map of published economic data for **malaria, dengue and chikungunya**. It is intended to help researchers, policy makers and programme planners to rapidly and systematically identify studies across different infectious diseases, settings and interventions, and find sources for evidence synthesis, economic modelling and policy analysis. Additional published economic studies are regularly uploaded to the repository. Each database row describes a publication; follow its source link for the specific unit cost estimates, detailed costing methods and study context. One paper may report several costs for different populations, interventions or perspectives.
 
 The repository draws primarily on journal articles and technical reports identified through disease-specific searches of **PubMed and Scopus**. Its documented search round was conducted in **August 2026**, combining disease-specific terms with broad economic terms. Identified publications are imported, deduplicated, screened, and data are extracted using a standardised form.
 
-### Accessing the data
+<h2>Accessing the data</h2>
 
 To explore the latest studies or download a filtered selection, open the [Health Cost Repository](https://masha-health-cost-repository.share.connect.posit.cloud).
 
@@ -35,7 +35,7 @@ To explore the latest studies or download a filtered selection, open the [Health
 You can also start in **Database** and filter by disease, country or WHO region, intervention, cost data collection time frame, publication type or type of cost data. The time frame here refers to collection, whereas the Visualisations slider refers to publication years. Save the release date shown on **About**, the export date and the filters with each download.
 
 
-### What the data looks like
+<h2>What the data looks like</h2>
 
 The two kinds of export serve different purposes.
 
@@ -61,7 +61,7 @@ The two kinds of export serve different purposes.
 
 :::
 
-### Key points to consider
+<h2>Key points to consider</h2>
 
 - **Unit of Evidence:** count publications separately from cost estimates. Multi-country and multi-intervention publications can contribute to several categories; reviews may include studies also listed individually.
 - **Comparability:** assess the intervention, delivery setting, population, perspective, cost components, currency, price year and denominator before comparing or combining estimates.
@@ -70,7 +70,7 @@ The two kinds of export serve different purposes.
 
 ## Visualisations
 
-### Exploring the evidence landscape
+<h2>Exploring the evidence landscape</h2>
 
 To run the examples below, download the [malaria summary](data/hcr-summary.xlsx), [matching malaria study records](data/hcr-studies.xlsx) and [three-disease summary](data/hcr-all-diseases.xlsx).
 
@@ -92,7 +92,7 @@ publications <- read_excel(summary_file, sheet = "Publications")
 studies <- read_excel("data/hcr-studies.xlsx")
 ```
 
-### Where is malaria cost evidence represented?
+<h2>Where is malaria cost evidence represented?</h2>
 
 The map shows the African countries covered by the selected publications. Grey countries have no matching publication in this export. Studies from India and Myanmar also appear in the workbook.
 
@@ -137,7 +137,7 @@ e8 |>
   knitr::kable()
 ```
 
-### When was the evidence published?
+<h2>When was the evidence published?</h2>
 
 Use publication year to describe when papers appeared. For the age of the underlying costs, use the collection period and price year recorded in the Database.
 
@@ -159,7 +159,7 @@ ggplot(publication_years, aes(factor(`Publication Year`), Publications)) +
   theme_health_radar()
 ```
 
-### Which intervention categories are covered?
+<h2>Which intervention categories are covered?</h2>
 
 The summary workbook groups interventions into broad categories as shown below. In HCR, these broad categories have multiple sub-categories available for filtering.
 
@@ -181,7 +181,7 @@ ggplot(interventions, aes(Publications, reorder(Intervention, Publications))) +
   theme_health_radar()
 ```
 
-### Which interventions have cost studies across the three diseases?
+<h2>Which interventions have cost studies across the three diseases?</h2>
 
 For this comparison, the filters were **All Diseases**, **Individual Studies**, **All Cost Data Types** and publication years **2016–2025**. The [three-disease workbook](data/hcr-all-diseases.xlsx) contains one row per paper in **Publications**, even when its Disease field lists two diseases.
 
@@ -224,7 +224,7 @@ ggplot(coverage, aes(Disease, reorder(Intervention, Publications, FUN = sum))) +
   theme(panel.grid = element_blank())
 ```
 
-### Which prevention studies collected primary cost data?
+<h2>Which prevention studies collected primary cost data?</h2>
 
 In HCR, select **Break Down by Cost Data Type** above the matrix. The same counts are in the **Coverage by Cost Data** sheet. The three categories are mutually exclusive within a cell: for dengue prevention, eight studies used primary data alone and four used both primary and secondary data. If you need studies with *any* primary data, include both groups.
 
@@ -244,11 +244,11 @@ read_excel(all_file, sheet = "Coverage by cost data") |>
 
 ## Modelling
 
-### How can this repository help in disease modelling, policy analysis and programme planning?
+<h2>How can this repository help in disease modelling, policy analysis and programme planning?</h2>
 
 How much would it cost a programme to deliver four monthly rounds of seasonal malaria chemoprevention (SMC) at fixed distribution points? A programme can estimate this by multiplying the number of children reached in each round by the cost of reaching one child in that round. HCR helps identify a study with the right delivery method, population and costing perspective.
 
-### Find a matching study in HCR
+<h2>Find a matching study in HCR</h2>
 
 In **Database**, select **Malaria** as the disease and **Mali** under **Location → Country**. Under **Intervention**, follow **Prevention → Preventive Medicines → Seasonal Malaria Chemoprevention**. Open the reference for **Diawara et al. (2021)**. The Database export now includes country and intervention alongside the costing fields, so you can find the paper directly in the [study records](data/hcr-studies.xlsx).
 
@@ -270,7 +270,7 @@ smc_studies |>
 
 The authors measured provider costs for a 2014 campaign in Kita that offered SMC to children aged 3 - 59 months. Table 5, in the original study, reports an **economic cost per child reached per round**, in **2016 US dollars**. That unit matches the programme’s monthly reach. The table also reports a cost per child reached in all four rounds, which uses a different denominator. [Diawara et al. (2021), Methods and Table 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC7934250/#Tab5)
 
-### Apply the published costs to programme activity
+<h2>Apply the published costs to programme activity</h2>
 
 First, check the calculation against the study itself. Both the numbers reached and the four unit costs below come from Table 5. A child reached in two rounds contributes once to each round’s cost.
 
@@ -307,7 +307,7 @@ planned_cost <- sum(planned_reach * rounds$usd_per_child)
 
 The estimated cost of that season is **US$ `r format(planned_cost, big.mark = ",")` in 2016 prices**, assuming similar delivery conditions and average cost per child. It values the resources used, including staff time. For a cash budget, use the study’s financial costs. For a different delivery method, price year or scale of operation, update the unit costs as well as the number of children reached.
 
-### Costing one spraying campaign for two diseases in Mexico
+<h2>Costing one spraying campaign for two diseases in Mexico</h2>
 
 Suppose a programme plans to spray **1,000 houses once** to control the mosquito that transmits dengue and chikungunya. In the three-disease workbook, look up Study ID `Vazquez-Prokopec_2022`. This record appears under both diseases. It describes one targeted indoor residual spraying campaign in Mérida, so the programme should cost the houses once.
 
