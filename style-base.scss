@@ -919,3 +919,81 @@ footer > .footer-items {
     height: auto;
   }
 }
+/* Contribution guide: "Choose how you want to contribute" cards */
+.path-group-label p {
+  margin: 1.5rem 0 0.75rem;
+  color: #3a4149;
+}
+
+.path-cards {
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.path-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid #d6dee6;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.path-card:hover,
+.path-card:focus-within {
+  border-color: $link-color;
+  box-shadow: 0 2px 8px rgba(23, 47, 70, 0.12);
+}
+
+.path-card p {
+  margin: 0;
+  color: #4a5560;
+  font-size: 0.95rem;
+}
+
+/* The title link stretches over the whole card so the card is one click target */
+.path-card .path-card-link {
+  color: #172f46;
+  font-family: "Golos Text";
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.path-card .path-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+}
+
+.path-card .path-card-link:focus-visible {
+  outline: none;
+}
+
+.path-card:has(.path-card-link:focus-visible) {
+  outline: 2px solid $link-color;
+  outline-offset: 2px;
+}
+
+.path-card .path-card-tag {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background-color: #fff4db;
+  color: #7a5200;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.path-card .path-card-route {
+  color: $text-muted;
+  font-size: 0.85rem;
+}
+
+.path-card p:has(.path-card-route) {
+  margin-top: auto;
+}
