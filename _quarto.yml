@@ -24,7 +24,7 @@ website:
     location: navbar
     type: textbox
   navbar:
-    logo: "img/Health RADAR Logo Transparent.png"
+    logo: "img/health-radar-logo.svg"
     left:
       - text: Home
         href: index.qmd
