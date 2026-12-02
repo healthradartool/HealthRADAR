@@ -25,13 +25,13 @@ $body-bg: #fefeff;
   
   .navbar-brand::before {
     content: "";
-    background-image: url("img/radar-mobile-logo.png");
+    background-image: url("img/health-radar-logo-mobile.svg");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
     display: inline-block;
-    width: 120px; /* Adjust to your mobile logo width */
-    height: 40px;  /* Adjust to your mobile logo height */
+    width: 161px; /* Keep the mobile logo's 402:100 aspect ratio */
+    height: 40px;
   }
 }
 
