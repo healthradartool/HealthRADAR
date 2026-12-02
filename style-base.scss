@@ -30,8 +30,8 @@ $body-bg: #fefeff;
     background-repeat: no-repeat;
     background-position: center;
     display: inline-block;
-    width: 120px; /* Adjust to your mobile logo width */
-    height: 40px;  /* Adjust to your mobile logo height */
+    width: 161px; /* Keep the mobile logo's 402:100 aspect ratio */
+    height: 40px;
   }
 }
 
